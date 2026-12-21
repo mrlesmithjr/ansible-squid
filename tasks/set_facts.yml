@@ -17,7 +17,7 @@
 
 - name: set_facts | Setting Debian >= 9 Facts
   ansible.builtin.set_fact:
-    squid_package: squid
+    squid_package: squid-openssl
     squid_root_dir: /etc/squid
     squid_service: squid
   when:
