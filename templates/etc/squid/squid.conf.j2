@@ -80,7 +80,7 @@ http_port {{ squid_http_port }} transparent
 {% endif %}
 
 {% if squid_https_enabled is defined and squid_https_enabled %}
-https_port {{ squid_https_port }} cert={{ squid_cert_filename }} key={{ squid_key_filename }}
+https_port {{ squid_https_port }} tls-cert={{ squid_cert_filename }} tls-key={{ squid_key_filename }}
 {% endif %}
 
 {% if squid_cache_peering %}

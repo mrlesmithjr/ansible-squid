@@ -15,7 +15,7 @@
     - ansible_distribution == "Debian"
     - ansible_distribution_version is version('9', '<')
 
-- name: set_facts | Setting Debian >= 9 Facts
+- name: set_facts | Setting Debian >= 9 but < 11 Facts
   ansible.builtin.set_fact:
     squid_package: squid
     squid_root_dir: /etc/squid
@@ -23,6 +23,16 @@
   when:
     - ansible_distribution == "Debian"
     - ansible_distribution_version is version('9', '>=')
+    - ansible_distribution_version is version('11', '<')
+
+- name: set_facts | Setting Debian >= 11 Facts
+  ansible.builtin.set_fact:
+    squid_package: "{{ 'squid-openssl' if squid_https_enabled else 'squid' }}"
+    squid_root_dir: /etc/squid
+    squid_service: squid
+  when:
+    - ansible_distribution == "Debian"
+    - ansible_distribution_version is version('11', '>=')
 
 - name: set_facts | Setting Ubuntu < 16.04 Facts
   ansible.builtin.set_fact:
@@ -33,7 +43,7 @@
     - ansible_distribution == "Ubuntu"
     - ansible_distribution_version is version('16.04', '<')
 
-- name: set_facts | Setting Ubuntu >= 16.04 Facts
+- name: set_facts | Setting Ubuntu >= 16.04 but < 24.04 Facts
   ansible.builtin.set_fact:
     squid_package: squid
     squid_root_dir: /etc/squid
@@ -41,3 +51,13 @@
   when:
     - ansible_distribution == "Ubuntu"
     - ansible_distribution_version is version('16.04', '>=')
+    - ansible_distribution_version is version('24.04', '<')
+
+- name: set_facts | Setting Ubuntu >= 24.04 Facts
+  ansible.builtin.set_fact:
+    squid_package: "{{ 'squid-openssl' if squid_https_enabled else 'squid' }}"
+    squid_root_dir: /etc/squid
+    squid_service: squid
+  when:
+    - ansible_distribution == "Ubuntu"
+    - ansible_distribution_version is version('24.04', '>=')
