@@ -27,7 +27,7 @@
 
 - name: set_facts | Setting Debian >= 11 Facts
   ansible.builtin.set_fact:
-    squid_package: squid-openssl
+    squid_package: "{{ 'squid-openssl' if squid_https_enabled else 'squid' }}"
     squid_root_dir: /etc/squid
     squid_service: squid
   when:
@@ -55,7 +55,7 @@
 
 - name: set_facts | Setting Ubuntu >= 24.04 Facts
   ansible.builtin.set_fact:
-    squid_package: squid-openssl
+    squid_package: "{{ 'squid-openssl' if squid_https_enabled else 'squid' }}"
     squid_root_dir: /etc/squid
     squid_service: squid
   when:
